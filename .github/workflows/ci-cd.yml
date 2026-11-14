@@ -62,3 +62,22 @@ jobs:
           tags: ${{ steps.meta.outputs.image }}-watch:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy production (Coolify)
+    needs: [image]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Coolify deploy
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          APP_UUIDS: "g9hhc07ej8luazutjzectlcc"
+        run: |
+          set -euo pipefail
+          for uuid in $APP_UUIDS; do
+            echo "Deploying $uuid"
+            curl -fsS -X POST \
+              -H "Authorization: Bearer $COOLIFY_TOKEN" \
+              "https://coolify.ther.social/api/v1/deploy?uuid=$uuid&force=true"
+            echo
+          done
