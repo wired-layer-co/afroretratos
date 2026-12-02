@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { EventStrip } from "@/components/events/EventStrip";
 import { WeaveStrip } from "@/components/ui/WeaveStrip";
-import { listEvents, splitEvents } from "@/services/events";
-
-export const dynamic = "force-dynamic";
+import { listEvents, splitEvents } from "@/lib/content/events";
 
 export const metadata: Metadata = {
   title: "Eventos",
   description:
     "Agenda dos eventos organizados pelo AfroRetratos: datas, locais, status e detalhes de cada encontro.",
-  alternates: { canonical: "/eventos" },
+  alternates: { canonical: "/eventos/" },
 };
 
-export default async function EventosPage() {
-  const { upcoming, past } = splitEvents(await listEvents());
+export default function EventosPage() {
+  const { upcoming, past } = splitEvents(listEvents());
 
   return (
     <>
@@ -31,10 +29,7 @@ export default async function EventosPage() {
       </header>
       <WeaveStrip />
 
-      <section
-        aria-labelledby="em-cartaz"
-        className="bg-beige text-brown-deep"
-      >
+      <section aria-labelledby="em-cartaz" className="bg-beige text-brown-deep">
         <div className="mx-auto max-w-[96rem] px-5 py-16 sm:px-8 sm:py-20">
           <h2
             id="em-cartaz"
@@ -56,10 +51,7 @@ export default async function EventosPage() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="anteriores"
-        className="bg-olive text-beige-light"
-      >
+      <section aria-labelledby="anteriores" className="bg-olive text-beige-light">
         <div className="mx-auto max-w-[96rem] px-5 py-16 sm:px-8 sm:py-20">
           <h2
             id="anteriores"

@@ -2,7 +2,7 @@ import { EventStrip } from "@/components/events/EventStrip";
 import { ActionLink } from "@/components/ui/Action";
 import type { PublicEvent } from "@/lib/types";
 
-export function NextEvents({ events }: { events: PublicEvent[] }) {
+export function NextEvents({ events, title = "Próximos eventos" }: { events: PublicEvent[]; title?: string }) {
   return (
     <section
       aria-labelledby="proximos-eventos"
@@ -14,7 +14,7 @@ export function NextEvents({ events }: { events: PublicEvent[] }) {
             id="proximos-eventos"
             className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.95] tracking-[-0.015em]"
           >
-            Próximos eventos
+            {title}
           </h2>
           <ActionLink
             href="/eventos"

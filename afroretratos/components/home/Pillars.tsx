@@ -31,7 +31,7 @@ type Band = TextBand | ActionsBand | PartnersBand;
 const BANDS: Band[] = [
   {
     kind: "actions",
-    title: "Ações",
+    title: "Planned activities",
     tone: "olive",
     align: "start",
     items: [
@@ -48,10 +48,10 @@ const BANDS: Band[] = [
   },
   {
     kind: "text",
-    title: "Relatos",
+    title: "Representation",
     tone: "wine",
     align: "end",
-    body: "O Feed é um espaço de identificação, diálogo e expressão: relatos anônimos sobre vivências, identidade e representatividade, ligados ou não a uma ação do projeto. Publicar não exige cadastro.",
+    body: "The project encourages connection, dialogue, and expression about lived experiences, identity, and representation.",
   },
   {
     kind: "partners",

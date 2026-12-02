@@ -8,7 +8,6 @@ import { Arrow } from "@/components/ui/Arrow";
 const LINKS = [
   { href: "/", label: "AfroRetrato" },
   { href: "/eventos", label: "Eventos" },
-  { href: "/feed", label: "Feed" },
 ] as const;
 
 const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
@@ -220,8 +219,7 @@ export function SiteNav() {
 
           <div className="shrink-0 border-t border-beige/20 px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
             <p className="max-w-[36ch] text-sm leading-relaxed text-beige/80">
-              Eventos organizados pelo AfroRetratos e um Feed de relatos
-              anônimos, sem cadastro.
+              A project about representation, self-esteem, and belonging.
             </p>
           </div>
         </div>

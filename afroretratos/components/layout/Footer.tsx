@@ -4,7 +4,6 @@ import { Logo } from "@/components/brand/Logo";
 const LINKS = [
   { href: "/", label: "AfroRetrato" },
   { href: "/eventos", label: "Eventos" },
-  { href: "/feed", label: "Feed" },
 ];
 
 export function Footer() {
@@ -16,9 +15,7 @@ export function Footer() {
           <div>
             <Logo variant="beige" className="h-8 w-auto" />
             <p className="mt-6 max-w-md text-sm leading-relaxed text-beige/85">
-              O Feed é anônimo. Os relatos não mostram nome, apelido ou
-              qualquer identificação de quem publica, e nenhum dado técnico do
-              visitante aparece na página.
+              A project about representation, self-esteem, and belonging.
             </p>
           </div>
           <nav

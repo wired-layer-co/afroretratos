@@ -17,7 +17,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-[1.75] text-brown-raised">
           O endereço pode ter mudado ou nunca existiu. Você pode voltar ao
-          início, ver os eventos ou ler o Feed.
+          início ou ver os eventos.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <ActionLink href="/" variant="wine">
