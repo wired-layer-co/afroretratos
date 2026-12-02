@@ -23,7 +23,7 @@ const subtitleFallback = Bodoni_Moda({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = "https://afroretratos.wired.rs";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s · AfroRetratos",
   },
   description:
-    "Plataforma cultural AfroRetratos: representatividade, autoestima e pertencimento: ações, eventos e um Feed de relatos anônimos.",
+    "AfroRetratos: representatividade, autoestima, pertencimento e ações culturais.",
   applicationName: "AfroRetratos",
   openGraph: {
     type: "website",

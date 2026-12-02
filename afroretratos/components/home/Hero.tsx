@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { ActionLink } from "@/components/ui/Action";
 
@@ -70,12 +69,6 @@ export function Hero() {
               >
                 Ver eventos
               </ActionLink>
-              <Link
-                href="/feed"
-                className="inline-flex min-h-11 items-center justify-center text-sm font-medium tracking-[0.08em] uppercase underline decoration-wine/40 hover:decoration-wine sm:justify-start"
-              >
-                Ler o Feed
-              </Link>
             </div>
           </div>
 
@@ -85,17 +78,12 @@ export function Hero() {
           >
             <p className="max-w-[38ch] text-sm leading-relaxed text-beige/85">
               Um projeto da PUCPR sobre o impacto da representatividade na
-              autoestima de pessoas negras: ações ao longo do semestre e um
-              Feed de relatos anônimos da comunidade.
+              autoestima de pessoas negras e ações ao longo do semestre.
             </p>
             <dl className="mt-9 border-t border-beige/25 text-sm">
               <div className="flex items-baseline justify-between gap-6 border-b border-beige/25 py-3">
                 <dt className="text-beige/75">Ações</dt>
                 <dd className="font-medium">Manifesto, rodas e evento</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 border-b border-beige/25 py-3">
-                <dt className="text-beige/75">Feed</dt>
-                <dd className="font-medium">Anônimo, sem conta</dd>
               </div>
               <div className="flex items-baseline justify-between gap-6 py-3">
                 <dt className="text-beige/75">Parceiros</dt>

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "verify:export": "bun run scripts/verify-export.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",
     "db:seed": "bun --env-file=.env.local scripts/seed.ts",

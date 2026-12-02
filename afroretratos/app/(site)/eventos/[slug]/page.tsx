@@ -4,40 +4,36 @@ import { notFound } from "next/navigation";
 import { EventCover } from "@/components/events/EventCover";
 import { EventGallery } from "@/components/events/EventGallery";
 import { EventStatusTag } from "@/components/events/EventStatusTag";
-import { PostEntry } from "@/components/feed/PostEntry";
-import { ActionLink } from "@/components/ui/Action";
-import { Arrow } from "@/components/ui/Arrow";
 import { ShareEvent } from "@/components/events/ShareEvent";
+import { Arrow } from "@/components/ui/Arrow";
+import { getEventBySlug, listEventImages, listEvents } from "@/lib/content/events";
 import { formatDateTimeRange } from "@/lib/format";
-import { listEventImages } from "@/services/event-images";
-import { getEventBySlug } from "@/services/events";
-import { listPublicPostsByEvent } from "@/services/posts";
-
-export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export function generateStaticParams() {
+  return listEvents().map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const event = await getEventBySlug(slug);
+  const event = getEventBySlug(slug);
   if (!event) {
     return { title: "Evento não encontrado" };
   }
-  const images = await listEventImages(event.id);
-  const cover = images.find((image) => image.kind === "cover");
   return {
     title: event.title,
     description:
       event.description.slice(0, 180) ||
       `Evento do AfroRetratos em ${formatDateTimeRange(event.startsAt, event.endsAt)}.`,
-    alternates: { canonical: `/eventos/${event.slug}` },
+    alternates: { canonical: `/eventos/${event.slug}/` },
     openGraph: {
       type: "article",
       title: `${event.title} · AfroRetratos`,
       description: event.description.slice(0, 180),
       images: [
-        cover
-          ? { url: `/api/event-images/${cover.id}`, alt: `Capa do evento ${event.title}` }
+        event.coverImage
+          ? { url: event.coverImage, alt: `Capa do evento ${event.title}` }
           : {
               url: "/brand/og-default.png",
               width: 1200,
@@ -51,15 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventoPage({ params }: Props) {
   const { slug } = await params;
-  const event = await getEventBySlug(slug);
+  const event = getEventBySlug(slug);
   if (!event) notFound();
 
-  const [relatedPosts, images] = await Promise.all([
-    listPublicPostsByEvent(event.id, 6),
-    listEventImages(event.id),
-  ]);
-
-  const cover = images.find((image) => image.kind === "cover");
+  const images = listEventImages(event.id);
   const gallery = images.filter((image) => image.kind === "gallery");
 
   return (
@@ -67,7 +58,7 @@ export default async function EventoPage({ params }: Props) {
       <header className="bg-brown text-beige">
         <div className="mx-auto max-w-[96rem] px-5 pt-6 sm:px-8 sm:pt-8">
           <Link
-            href="/eventos"
+            href="/eventos/"
             className="group inline-flex min-h-11 items-center gap-3 text-xs font-medium tracking-[0.16em] uppercase text-beige/80 hover:text-beige"
           >
             <Arrow
@@ -88,7 +79,7 @@ export default async function EventoPage({ params }: Props) {
         <EventCover
           slug={event.slug}
           title={event.title}
-          coverImage={cover ? `/api/event-images/${cover.id}` : event.coverImage}
+          coverImage={event.coverImage}
           dateLine={formatDateTimeRange(event.startsAt, event.endsAt)}
           placeLine={`${event.venue} — ${event.location}`}
           priority
@@ -110,13 +101,13 @@ export default async function EventoPage({ params }: Props) {
             <dt className="text-xs font-medium tracking-[0.16em] text-beige/75 uppercase">
               Local
             </dt>
-            <dd className="mt-2 text-lg leading-snug">{event.venue}</dd>
+            <dd className="mt-2 text-lg leading-snug">{event.venue || "A definir"}</dd>
           </div>
           <div className="border-t border-beige/30 pt-4">
             <dt className="text-xs font-medium tracking-[0.16em] text-beige/75 uppercase">
               Cidade
             </dt>
-            <dd className="mt-2 text-lg leading-snug">{event.location}</dd>
+            <dd className="mt-2 text-lg leading-snug">{event.location || "A definir"}</dd>
           </div>
         </dl>
       </section>
@@ -137,26 +128,11 @@ export default async function EventoPage({ params }: Props) {
           <div className="lg:col-span-4 lg:col-start-9">
             <div className="border-t border-brown-deep/25 pt-6">
               <p className="text-[1.0625rem] leading-[1.75]">
-                Viveu este evento? Conte como foi no Feed, de forma anônima.
+                Conhece este encontro? Compartilhe a página com quem viveu a
+                experiência.
               </p>
-              <ActionLink
-                href={`/feed?evento=${event.slug}`}
-                variant="wine"
-                className="mt-6 w-full sm:w-auto"
-              >
-                Relatar este evento
-              </ActionLink>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href={`/eventos/${event.slug}/evento.ics`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-md border border-brown-deep/40 px-5 py-3 text-sm font-medium tracking-[0.08em] uppercase transition-colors hover:bg-brown-deep hover:text-beige"
-                >
-                  Adicionar ao calendário
-                </a>
-                <ShareEvent
-                  title={event.title}
-                  path={`/eventos/${event.slug}`}
-                />
+              <div className="mt-6">
+                <ShareEvent title={event.title} path={`/eventos/${event.slug}/`} />
               </div>
             </div>
           </div>
@@ -166,37 +142,9 @@ export default async function EventoPage({ params }: Props) {
       {gallery.length > 0 ? (
         <EventGallery
           title={event.title}
-          images={gallery.map((image) => ({
-            id: image.id,
-            url: `/api/event-images/${image.id}`,
-          }))}
+          images={gallery.map((image) => ({ id: image.src, url: image.src }))}
         />
       ) : null}
-
-      <section
-        aria-labelledby="relatos-do-evento"
-        className="bg-beige-light text-brown-deep"
-      >
-        <div className="mx-auto max-w-[96rem] px-5 py-16 sm:px-8 sm:py-20">
-          <h2
-            id="relatos-do-evento"
-            className="font-display text-[clamp(2rem,5vw,3.4rem)] leading-[0.95] tracking-[-0.015em]"
-          >
-            Relatos deste evento
-          </h2>
-          {relatedPosts.length > 0 ? (
-            <div className="mt-10">
-              {relatedPosts.map((post) => (
-                <PostEntry key={post.id} post={post} />
-              ))}
-            </div>
-          ) : (
-            <p className="mt-10 border-t border-brown-deep/20 pt-8 font-subtitle text-2xl">
-              Ainda não há relatos deste evento. O primeiro pode ser o seu.
-            </p>
-          )}
-        </div>
-      </section>
     </article>
   );
 }

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "slug": "manifesto",
+    "title": "Manifesto",
+    "description": "Apresentar o projeto e explicar qual o nosso objetivo, propósito e missão ao longo do semestre, bem como a marca positiva que pretendemos deixar no mundo.",
+    "startsAt": "2026-09-21T03:00:00+00:00",
+    "endsAt": "2026-09-25T03:00:00+00:00",
+    "venue": "A definir",
+    "location": "Curitiba, PR",
+    "status": "upcoming",
+    "createdAt": "2026-09-13T03:00:00+00:00",
+    "updatedAt": "2026-10-15T18:57:43.023+00:00",
+    "coverImage": null,
+    "images": []
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "slug": "dia-das-criancas",
+    "title": "Dia das Crianças",
+    "description": "Promover a autoestima e a valorização da identidade de crianças negras por meio de histórias infantis que apresentem personagens negros de forma positiva, abordando temas como cabelo, beleza, identidade e representatividade. A atividade busca apresentar referências negras positivas desde a infância, ajudando as crianças a reconhecerem sua própria beleza e identidade e mostrando que existem personagens e histórias que se parecem com elas.",
+    "startsAt": "2026-10-06T03:00:00+00:00",
+    "endsAt": "2026-10-09T03:00:00+00:00",
+    "venue": "A definir",
+    "location": "Curitiba, PR",
+    "status": "upcoming",
+    "createdAt": "2026-09-13T03:00:00+00:00",
+    "updatedAt": "2026-10-15T19:18:34.545+00:00",
+    "coverImage": null,
+    "images": []
+  },
+  {
+    "id": "8acf57d4-e44b-4bee-83a6-756d72f34b87",
+    "slug": "4-anos-do-coletivo-preto",
+    "title": "4 anos do Coletivo Preto",
+    "description": "A comemoração de 4 anos do Coletivo Preto contará com expositores pretos e suas artes autorais, uma intervenção dupla de Graffiti & uma oficina de stencil! Tudo isso rolando em meio a DJs sets incríveis e uma batalha de poesia falada pesada!",
+    "startsAt": "2026-10-10T03:00:00+00:00",
+    "endsAt": "2026-10-11T03:00:00+00:00",
+    "venue": "",
+    "location": "",
+    "status": "finished",
+    "createdAt": "2026-10-15T17:22:46.819621+00:00",
+    "updatedAt": "2026-10-15T19:48:06.552+00:00",
+    "coverImage": null,
+    "images": [
+      {
+        "kind": "gallery",
+        "position": 0,
+        "src": "/eventos/4-anos-do-coletivo-preto/gallery-1.jpg"
+      },
+      {
+        "kind": "gallery",
+        "position": 1,
+        "src": "/eventos/4-anos-do-coletivo-preto/gallery-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "slug": "roda-de-conversa-pucpr",
+    "title": "Roda de Conversa PUCPR",
+    "description": "Promover encontros com pessoas negras, mostrando suas trajetórias profissionais, desafios e conquistas e discutindo como a representatividade pode influenciar a autoestima e o sentimento de pertencimento.",
+    "startsAt": "2026-10-17T03:00:00+00:00",
+    "endsAt": "2026-10-24T03:00:00+00:00",
+    "venue": "PUCPR",
+    "location": "Curitiba, PR",
+    "status": "finished",
+    "createdAt": "2026-09-13T03:00:00+00:00",
+    "updatedAt": "2026-10-15T16:53:24.864+00:00",
+    "coverImage": null,
+    "images": []
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "slug": "roda-de-conversa-coletivo-preto",
+    "title": "Roda de Conversa Coletivo Preto",
+    "description": "Promover encontros com pessoas negras, mostrando suas trajetórias profissionais, desafios e conquistas e discutindo como a representatividade pode influenciar a autoestima e o sentimento de pertencimento.",
+    "startsAt": "2026-10-24T03:00:00+00:00",
+    "endsAt": "2026-10-25T03:00:00+00:00",
+    "venue": "Coletivo Preto",
+    "location": "Curitiba, PR",
+    "status": "finished",
+    "createdAt": "2026-09-13T03:00:00+00:00",
+    "updatedAt": "2026-10-15T16:54:26.015+00:00",
+    "coverImage": null,
+    "images": []
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "slug": "evento-de-beleza",
+    "title": "Evento de Beleza",
+    "description": "O Evento de Beleza, Estética e Identidade Negra será um espaço de valorização da beleza, da identidade e da autoestima da população negra, aberto para homens, mulheres e crianças. A proposta é promover uma experiência de cuidado, expressão e reconhecimento, criando um ambiente em que cada participante possa conhecer, valorizar e celebrar suas próprias características.",
+    "startsAt": "2026-11-07T03:00:00+00:00",
+    "endsAt": null,
+    "venue": "A definir",
+    "location": "Curitiba, PR",
+    "status": "upcoming",
+    "createdAt": "2026-09-13T03:00:00+00:00",
+    "updatedAt": "2026-09-13T03:00:00+00:00",
+    "coverImage": null,
+    "images": []
+  }
+]
